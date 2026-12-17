@@ -1,0 +1,74 @@
+{
+  "params": {
+    "kmeans": {
+      "init": "k-means++",
+      "n_init": 10,
+      "max_iter": 300,
+      "tol": 0.0001,
+      "n_clusters": 2
+    },
+    "gmm": {
+      "covariance_type": "full",
+      "n_init": 3,
+      "max_iter": 300,
+      "tol": 0.001,
+      "reg_covar": 1e-06,
+      "n_components": 2
+    },
+    "spectral": {
+      "n_clusters": 2,
+      "affinity": "rbf",
+      "gamma": 0.1
+    },
+    "hierarchical": {
+      "linkage": "ward",
+      "n_clusters": 2
+    },
+    "dbscan": {
+      "eps": 1.25,
+      "min_samples": 5
+    },
+    "dbscan_alt": {
+      "eps": 0.65,
+      "min_samples": 20
+    }
+  },
+  "seeds": [
+    0,
+    42,
+    2026
+  ],
+  "threads": 1,
+  "warmups": 1,
+  "matrix_sha256": "a70d60d6d3f58b442336ee6a2a113b69c69f2945e516098911c705d4912fc72b",
+  "features": [
+    "Recency",
+    "Frequency",
+    "Monetary",
+    "AvgOrderValue",
+    "ProductDiversity",
+    "ActiveDays"
+  ],
+  "preprocessing": {
+    "version": "shared-8e4baaab93a6",
+    "representation": "scaled_features",
+    "function": "preprocessing.feature_scaling.load_customer_features",
+    "code_sha256": "8e4baaab93a623286deea1b9f76c5e7975cc52acf18cb5e7cc7b4bdc6b5b3a98",
+    "scaler": "StandardScaler",
+    "log1p_columns": [
+      "Frequency",
+      "Monetary",
+      "AvgOrderValue",
+      "ProductDiversity"
+    ],
+    "scikit_learn": "1.6.1"
+  },
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+  "machine": "macOS-14.6-arm64-arm-64bit",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "sklearn": "1.6.1",
+    "scipy": "1.17.0"
+  }
+}
